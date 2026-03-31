@@ -1,0 +1,34 @@
+generator client { // זה יוצר את הלקוח של פריזמה לשימוש בקוד שלנו
+  provider = "prisma-client-js"
+}
+
+datasource db { /// הגדרת מקור הנתונים - כאן אנחנו משתמשים ב-PostgreSQL
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User { // מודל משתמש
+  id           String  @id @default(uuid()) // מזהה ייחודי
+  email        String?  @unique // אימייל ייחודי
+  username     String? @unique // שם משתמש אופציונלי וייחודי
+  passwordHash String? // סיסמה מוצפנת
+ 
+  wallet String @unique // כתובת ארנק אופציונלית וייחודית
+  nonce String @unique // מספר חד פעמי לאימות ארנק
+  createdAt DateTime @default(now()) // תאריך יצירת המשתמש
+  updatedAt DateTime @updatedAt // תאריך עדכון אחרון של המשתמש
+
+  // 👇 הצד ההפוך של היחס (1 משתמש -> הרבה משימות)
+  tasks Task[] // מערך של משימות ששייכות למשתמש
+}
+
+model Task { // מודל משימה
+  id        String   @id @default(uuid()) // מזהה ייחודי מסוג UUID
+  title     String // כותרת המשימה
+  completed Boolean @default(false) // שדה קיים לסימון משימה כהושלמה
+
+  userId String // שדה שמקשר למשתמש
+  user   User   @relation(fields: [userId], references: [id]) // הגדרת הקשר למודל המשתמש
+  createdAt DateTime @default(now()) // תאריך יצירת המשימה
+  updatedAt DateTime @updatedAt // תאריך עדכון אחרון של המשימה
+}
