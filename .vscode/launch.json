@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Dev: API + Web",
+      "configurations": ["API (ts-node-dev)", "Web (Vite)"]
+    }
+  ],
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "API (ts-node-dev)",
+      "cwd": "/apps/api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
+      "skipFiles": ["<node_internals>/**"],
+      "envFile": "/apps/api/.env"
+    },
+    {
+      "type": "pwa-node",
+      "request": "launch",
+      "name": "Contracts (Hardhat node)",
+      "cwd": "/apps/contracts",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["hardhat", "node"],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Web (Vite)",
+      "url": "http://localhost:5173",
+      "webRoot": "/apps/web",
+      "runtimeExecutable": "",
+      "preLaunchTask": "Web: dev"
+    }
+  ]
+}

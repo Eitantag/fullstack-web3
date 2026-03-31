@@ -1,0 +1,24 @@
+### Health check
+GET http://localhost:4000/health
+
+### Get all tasks
+GET http://localhost:4000/tasks
+
+### Create new task
+POST http://localhost:4000/tasks
+Content-Type: application/json
+
+{
+  "title": "Task from VS Code REST Client"
+}
+
+### Update task (replace :id with real id)
+PATCH http://localhost:4000/tasks/1
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+### Delete task
+DELETE http://localhost:4000/tasks/1
